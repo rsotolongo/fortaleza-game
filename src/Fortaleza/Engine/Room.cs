@@ -49,16 +49,19 @@ internal class Room(LocalizedText name, LocalizedText description, int weight)
                 : Localizer.Msg("Complete"));
             return;
         }
+
         if (thing is not Link link)
         {
             Output(Localizer.Msg("CantDo"));
             return;
         }
+
         if (link.IsOpen)
         {
             Output(Localizer.Msg("AlreadyOpen"));
             return;
         }
+
         if (!link.TryOpen(key))
         {
             ReportFailedOpen(link, key);
@@ -91,16 +94,19 @@ internal class Room(LocalizedText name, LocalizedText description, int weight)
                 : Localizer.Msg("Complete"));
             return;
         }
+
         if (thing is not Hidden hidden)
         {
             Output(Localizer.Msg("NotBreakable"));
             return;
         }
+
         if (!hidden.TryBreak(weapon))
         {
             Output(Localizer.Msg("CantBreak"));
             return;
         }
+
         int idx = Children.IndexOf(hidden);
         Children.RemoveAt(idx);
         if (hidden.HiddenChild is not null)

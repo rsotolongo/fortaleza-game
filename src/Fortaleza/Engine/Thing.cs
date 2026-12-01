@@ -54,6 +54,7 @@ internal abstract class Thing(LocalizedText name, LocalizedText description, int
                 write(remaining[..split]);
                 remaining = remaining[split..].TrimStart();
             }
+
             write(remaining);
         }
     }

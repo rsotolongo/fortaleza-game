@@ -67,6 +67,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("WhatSee"));
             return;
         }
+
         Thing? thing = CurrentRoom.Get(what) ?? Bag.Get(what);
         Output(thing is not null
             ? thing.Image()
@@ -88,11 +89,13 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg(_complete2));
             return;
         }
+
         if (!Bag.CanAdd(thing.Weight))
         {
             Output(Localizer.Msg(thing.Weight > Engine.Inventory.LWeight ? "CantCarry" : "TooHeavy"));
             return;
         }
+
         Bag.Children.Add(CurrentRoom.Take(what)!);
         Output(Localizer.Msg("Ok"));
     }
@@ -112,6 +115,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg(_complete2));
             return;
         }
+
         CurrentRoom.Children.Add(thing);
         Output(Localizer.Msg("Ok"));
     }
@@ -123,6 +127,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("BagEmpty"));
             return;
         }
+
         CurrentRoom.Children.AddRange(Bag.Children);
         Bag.Children.Clear();
         Output(Localizer.Msg("DropAll"));
@@ -143,11 +148,13 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg(_complete2));
             return;
         }
+
         if (thing is not Link link)
         {
             Output(Localizer.Msg("CantOpenThis"));
             return;
         }
+
         Room? next = link.GetDest();
         if (next is null)
         {
@@ -155,6 +162,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("TryOpenFirst"));
             return;
         }
+
         Go(next);
         link.Pass(Bag);
     }
@@ -171,6 +179,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("MagicWords"));
             Output(key + "!!!");
         }
+
         CurrentRoom.OpenDoor(door, key);
     }
 
@@ -189,16 +198,19 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg(_complete2));
             return;
         }
+
         if (target is not (Troll or Guard) || target is not LivingThing living)
         {
             Output(Localizer.Msg("CantKillInanimate"));
             return;
         }
+
         if (!string.IsNullOrEmpty(weapon) && Bag.Get(weapon) is null)
         {
             Output(Quoted(weapon) + Localizer.Msg(_notInBag2));
             return;
         }
+
         if (!living.Die(weapon))
         {
             return;
@@ -214,6 +226,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("BagEmpty"));
             return;
         }
+
         Thing? target = CurrentRoom.Get(who);
         if (target is null)
         {
@@ -222,16 +235,19 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg("WhosGift"));
             return;
         }
+
         if (target is not Troll troll)
         {
             Output(Localizer.Msg("GiftRejected"));
             return;
         }
+
         if (Bag.Take(what) is not Item gift)
         {
             Output(Quoted(what) + Localizer.Msg(_notInBag2));
             return;
         }
+
         troll.Accept(gift);
     }
 
@@ -250,6 +266,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg(_complete2));
             return;
         }
+
         if (target is (Troll or Guard) and LivingThing living)
         {
             living.Speak();
@@ -279,6 +296,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("NoScale"));
             return;
         }
+
         Thing? thing = Bag.Get(what) ?? CurrentRoom.Get(what);
         if (thing is null)
         {
@@ -287,16 +305,19 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
                 : Localizer.Msg("WeighThereIsNo") + what + Localizer.Msg("WeighNotHere"));
             return;
         }
+
         if (thing is not Item item || item.Weight > Engine.Inventory.LWeight)
         {
             Output(Localizer.Msg("WeighCrazy"));
             return;
         }
+
         if (StringHelper.Normalize(item.Name.Es) is "BALANZA")
         {
             Output(Localizer.Msg("WeighSelf"));
             return;
         }
+
         Output(Localizer.Msg("YouWeigh") + item.Weight.ToString(CultureInfo.InvariantCulture)
             + (item.Weight is 1 ? Localizer.Msg("BagUnit") : Localizer.Msg("BagUnits")));
     }
@@ -313,6 +334,7 @@ internal sealed class Player(Room start) : LivingThing(new("jugador", "player"),
             Output(Localizer.Msg("BagEmpty"));
             return;
         }
+
         Output(Localizer.Msg("BagContains"));
         Bag.Describe();
     }

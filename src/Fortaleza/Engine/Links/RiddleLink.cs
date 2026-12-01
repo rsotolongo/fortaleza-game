@@ -32,6 +32,7 @@ internal sealed class RiddleLink : Link
             Output(Localizer.Msg("RiddleSolved"));
             return true;
         }
+
         Output(Localizer.Msg(string.IsNullOrEmpty(key) ? "SolveRiddle" : "WrongAnswer"));
         Output(Riddle.Get());
         return false;

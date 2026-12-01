@@ -23,6 +23,7 @@ internal class Guard(
         {
             Output(Localizer.Msg("Useless"));
         }
+
         return Dead;
     }
 }

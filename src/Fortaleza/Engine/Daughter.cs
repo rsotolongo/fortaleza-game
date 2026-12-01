@@ -22,6 +22,7 @@ internal sealed class Daughter(
             Output(Localizer.Msg("DaughterFail"));
             killPlayer();
         }
+
         return Dead;
     }
 }

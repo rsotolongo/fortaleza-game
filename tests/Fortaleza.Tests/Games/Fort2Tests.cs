@@ -115,6 +115,7 @@ public sealed class Fort2Tests
                 }
             }
         }
+
         return seen;
     }
 

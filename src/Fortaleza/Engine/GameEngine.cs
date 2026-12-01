@@ -113,6 +113,7 @@ internal abstract class GameEngine(Room startRoom)
             Thing.Output(Localizer.Msg("NothingToSave"));
             return;
         }
+
         try
         {
             using SafeFileHandle handle = File.OpenHandle(path, FileMode.Create, FileAccess.Write);

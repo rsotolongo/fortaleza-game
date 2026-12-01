@@ -10,6 +10,7 @@ internal sealed class Inventory()
 
     public bool IsEmpty => Children.Count is 0;
     public int Heaviness => Children.Sum(static t => t.Weight);
+
     public bool CanAdd(int weight)
     {
         return Heaviness + weight <= LWeight;

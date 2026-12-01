@@ -133,6 +133,7 @@ public sealed class Fort1Tests
                 }
             }
         }
+
         return seen;
     }
 

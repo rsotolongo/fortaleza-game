@@ -53,6 +53,7 @@ internal static class StringHelper
                 }
             }
         }
+
         return queryWords.Length > 0 && match >= queryWords.Length;
     }
 

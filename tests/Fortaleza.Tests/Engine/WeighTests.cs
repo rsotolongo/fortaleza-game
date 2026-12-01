@@ -128,8 +128,14 @@ public sealed class WeighTests
         TextWriter original = Console.Out;
         Console.SetOut(writer);
         try
-        { action(); }
-        finally { Console.SetOut(original); }
+        {
+            action();
+        }
+        finally
+        {
+            Console.SetOut(original);
+        }
+
         return writer.ToString().Replace(Environment.NewLine, " ", StringComparison.Ordinal);
     }
 

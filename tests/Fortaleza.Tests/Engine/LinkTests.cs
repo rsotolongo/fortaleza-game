@@ -74,7 +74,6 @@ public sealed class LinkTests
         Assert.True(link.TryOpen("anything"));
     }
 
-    // Review Focus: RiddleLink diacritic-insensitive match
     /// <summary>
     /// Riddle link try open ignores diacritics and case.
     /// </summary>
@@ -128,7 +127,6 @@ public sealed class LinkTests
         Assert.Same(dest, link.GetDest());
     }
 
-    // Review Focus: DangerLink kills without talisman
     /// <summary>
     /// Danger link pass kills player without talisman.
     /// </summary>
@@ -170,7 +168,6 @@ public sealed class LinkTests
         Assert.False(killed);
     }
 
-    // Review Focus: DangerLink2 item-must-be-absent
     /// <summary>
     /// Danger link2 pass kills player with forbidden item.
     /// </summary>

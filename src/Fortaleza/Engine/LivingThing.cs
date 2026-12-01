@@ -18,5 +18,7 @@ internal abstract class LivingThing(LocalizedText name, LocalizedText descriptio
         Output(Localizer.Msg("Silence"));
     }
 
-    public virtual void Accept(Item gift) { }
+    public virtual void Accept(Item gift)
+    {
+    }
 }
